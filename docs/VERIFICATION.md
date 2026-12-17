@@ -11,3 +11,6 @@
 
 ## Cloud adapter hardening
 31/31 tests now pass. Five additional tests exercise the extracted Lambda handler against a simulated compare-and-swap store: actual conflicting async writes retry correctly, JWT role spoofing is rejected, access tokens are required, simultaneous operation-key duplicates replay safely, and the scheduled handler runs independently. This is not a live DynamoDB test. Build and minimal cloud package staged again. A portable self-contained HTML demo was generated and its embedded JavaScript syntax-checked. Real browser rendering remains unverified.
+
+### Broader benchmark (40 fixed seeds, 12 groups each)
+Observed 1 priority/coverage win, 39 ties, 0 losses against the strongest of three baselines for each workload. The optimizer placed 758 synthetic people in total versus 757 for the per-workload strongest baseline, and completed search in 38/40 cases on this run. This is a modest improvement over strong baselines, not a general superiority claim. Re-run with `node tests/benchmark-suite.mjs`; time-bound results can vary.

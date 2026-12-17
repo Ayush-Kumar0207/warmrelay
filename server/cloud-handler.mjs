@@ -15,6 +15,7 @@ export function makeHandler({load,commit}){return async function handler(event){
  const auth=identity(event);
  if((event.body||'').length>12000)throw new DomainError(413,'Payload too large');
  let b;try{b=JSON.parse(event.body||'{}')}catch{throw new DomainError(400,'Invalid JSON')}
+ if(!b||typeof b!=='object'||Array.isArray(b))throw new DomainError(400,'Expected a JSON object');
  for(let attempts=0;attempts<8;attempts++){
   const old=await load(),now=Date.now(),next=structuredClone(old.state);
   const expired=reconcile(next,now);

@@ -15,10 +15,10 @@ createServer(async(req,res)=>{
  try{
  const url=new URL(req.url,'http://localhost');if(url.pathname==='/api'){
   if(req.method!=='POST')return json(res,405,{error:'Use POST'});
-  const b=await body(req);const role=b.role??'coordinator';if(!['coordinator','operator','volunteer','viewer'].includes(role))throw new DomainError(403,'Invalid demo role');
+  const b=await body(req);if(!b||typeof b!=='object'||Array.isArray(b))throw new DomainError(400,'Expected a JSON object');const role=b.role??'coordinator';if(!['coordinator','operator','volunteer','viewer'].includes(role))throw new DomainError(403,'Invalid demo role');
   const out=await serial(async()=>{const now=Date.now(),next=structuredClone(state);if(reconcile(next,now)){next.revision++;await persist(next)}
    const ctx={role,actor:'local:'+role,operationId:b.operationId,now};
-   if(b.write){const r=mutate(state,b.action,b.payload??{},ctx);if(!r.replayed)await persist(r.state);return r.result}
+   if(b.write===true){const r=mutate(state,b.action,b.payload??{},ctx);if(!r.replayed)await persist(r.state);return r.result}
    return readAction(state,b.action,b.payload??{},ctx)});
   return json(res,200,out)
  }
