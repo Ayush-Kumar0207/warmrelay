@@ -99,8 +99,13 @@ Resources:
         Variables:
           TABLE_NAME: !Ref StateTable
       Policies:
-        - DynamoDBCrudPolicy:
-            TableName: !Ref StateTable
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+              Resource: !GetAtt StateTable.Arn
       Events:
         API:
           Type: HttpApi

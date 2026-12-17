@@ -21,3 +21,6 @@ Observed 1 priority/coverage win, 39 ties, 0 losses against the strongest of thr
 - Preflight now fails closed for a paid or inactive plan, insufficient/unconfirmed credits, inadequate Lambda concurrency, and SAM validation failure.
 - Cognito Lite tier explicitly selected, ambiguous multi-role claims rejected, volunteer intake prevented from assigning urgent classification.
 - 38/38 local automated tests pass, including 5 mocked preflight cases. Final-cloud smoke script is prepared, not executed. Node unit/integration and mocked preflight tests do not prove live cloud behavior.
+
+- GitHub Actions run #4 (final authorization hardening checkpoint: 0832d87) passed 38 automated tests and the actual Chromium browser smoke test, including mobile overflow assertion. [Verified run](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50026770640).
+- Narrowed Lambda data access to GetItem and PutItem on its own state table. Added static CloudFormation/SAM lint and browser screenshot evidence artifact to subsequent CI; evaluate the latest run before treating lint as complete.

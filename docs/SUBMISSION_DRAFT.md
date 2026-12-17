@@ -1,0 +1,36 @@
+# WarmRelay — judge-facing submission draft
+Team First_Build | Winter Hacks 2026
+
+**Status:** working local synthetic prototype; AWS deployment and organizer submission are pending. Do not submit this draft without replacing all pending evidence with verified facts.
+
+## Problem
+Winter shelter coordination near hospital clusters is not just a count of spare beds. Groups have different sizes, eligibility conditions, and accessible-bed needs; capacity reports can become stale; two operators can try to reserve the same accommodation. A nearest-first allocation can use a scarce accessible bed for a group that does not need it, leaving another group without a feasible placement.
+
+## Solution
+WarmRelay is a coordination workspace that accepts anonymous group requests, tracks ordinary and accessible capacity, and proposes group-aware placements. A human coordinator confirms the recommendation. A reservation holds beds for 30 minutes; check-in transfers the hold to occupancy; cancellation, expiry and completion release beds. Closure requeues held referrals and flags checked-in groups for human intervention.
+
+## Technical differentiation
+- Constrained optimization preserves group unity, eligibility, verified capacity and accessibility requirements.
+- An explicit lexicographic objective prioritizes urgent people, total coverage, groups served, waiting order and synthetic person-distance.
+- A scarcity-aware incumbent with bounded branch-and-bound provides feasible answers when exhaustive search is too expensive, and reports whether search completed.
+- Server-side authorization and conditional revision writes protect the ledger against conflicting requests and duplicate operation IDs. The AWS implementation is prepared, but must be deployed and tested before claiming real DynamoDB behavior.
+
+## Evidence
+- 38 local automated tests passed; the tests include concurrent actual HTTP reservation requests, simulated cloud compare-and-swap, role rejection, state transitions and fail-closed deployment preflight.
+- Browser smoke test passed in GitHub CI, with desktop interactions and mobile horizontal-overflow check.
+- In the deliberately constructed 5-person fixture, nearest-first and first-come-first-served allocate 3/5, while scarcity-aware greedy and WarmRelay allocate 5/5.
+- Across 40 seeded 12-group scenarios, WarmRelay improved the best included baseline on one instance, tied on 39, and lost on zero; 758 vs 757 synthetic people placed in aggregate. This is modest benchmark evidence, not a real-world impact measurement.
+
+[Source repository](https://github.com/Ayush-Kumar0207/warmrelay) (private pending owner approval for public submission)
+[Verified CI](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50026770640)
+
+## AWS architecture (prepared)
+AWS Amplify Hosting (intended HTTPS frontend) → API Gateway HTTP API (Cognito JWT) → Lambda (Node.js) → DynamoDB (strongly consistent read, conditional revision write). EventBridge periodically reconciles expiration; CloudWatch stores short-lived logs. Cognito defines coordinator, operator, volunteer and viewer roles.
+
+Pending before submission: verified free account plan, SAM deployment, actual cloud role/login checks, cloud transaction evidence, deployed application link, real recorded demo, and organizer-required artifacts.
+
+## Responsible use
+All data are fictional. No real shelters, hospital partnerships or human outcomes are implied. Operator confirmation is required; the tool is not an emergency service or automated medical decision maker. The single bounded state item is a deliberate prototype compromise. Real implementation would need verified partners, multi-tenant controls, consent and privacy review, operational support, and more representative validation.
+
+## AI disclosure
+ChatGPT assisted with research, design, implementation, testing and documentation. Competition implementation occurred after the official development window began. Team members must review and understand the work, and disclose AI assistance under the applicable rules.
