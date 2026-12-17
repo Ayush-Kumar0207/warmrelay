@@ -15,7 +15,7 @@ const notice=(message,error=false)=>{$('toast').className='toast'+(error?' error
 async function api(action,payload={},write=false,operationId=crypto.randomUUID()){
  if(mode==='browser'){
   const now=Date.now();if(reconcile(browserState,now))browserState.revision++;
-  const ctx={role,actor:'browser:'+role,operationId,now};if(write){const r=mutate(browserState,action,payload,ctx);browserState=r.state;localStorage.setItem('warmrelay-demo',JSON.stringify(browserState));return r.result}
+  const ctx={role,actor:'browser:'+role,operationId,now};if(write){const r=mutate(browserState,action,payload,ctx);browserState=r.state;try{localStorage.setItem('warmrelay-demo',JSON.stringify(browserState))}catch{}return r.result}
   return readAction(browserState,action,payload,ctx)
  }
  const resp=await fetch(mode==='cloud'?cfg.apiUrl:'/api',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify({action,payload,write,operationId,role})});

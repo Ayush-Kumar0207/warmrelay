@@ -42,3 +42,5 @@ The cloud ledger uses a **single bounded state item** for one synthetic workspac
 - `docs/`: implementation decisions, deployment, evidence and demo plan.
 - `.github/workflows/`: CI build/test workflow.
 See [AI disclosure](AI_DISCLOSURE.md) and [verification status](docs/VERIFICATION.md).
+
+Optional portable demo: run `node server/build-portable.mjs` to generate `../WarmRelay_Interactive_Demo.html` (self-contained HTML). Open in a modern browser. This mode is deliberately isolated from AWS; it demonstrates the same core logic with synthetic state.

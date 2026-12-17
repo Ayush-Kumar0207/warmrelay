@@ -8,3 +8,6 @@
 - Timing varies by machine and search budget.
 - Browser E2E harness supplied but browser launch failed in this environment because Chromium executable is missing beneath the wrapper. Browser layout and cloud integration remain unverified.
 - AWS resources not provisioned; SAM template staged but SAM CLI unavailable locally. No cost incurred by this build.
+
+## Cloud adapter hardening
+31/31 tests now pass. Five additional tests exercise the extracted Lambda handler against a simulated compare-and-swap store: actual conflicting async writes retry correctly, JWT role spoofing is rejected, access tokens are required, simultaneous operation-key duplicates replay safely, and the scheduled handler runs independently. This is not a live DynamoDB test. Build and minimal cloud package staged again. A portable self-contained HTML demo was generated and its embedded JavaScript syntax-checked. Real browser rendering remains unverified.
