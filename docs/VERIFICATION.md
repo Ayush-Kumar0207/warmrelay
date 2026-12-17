@@ -1,0 +1,10 @@
+# Initial verification checkpoint — 17 December 2026
+- 26/26 Node tests passed, including 20 randomized input sets × 4 algorithms in one test, and a real HTTP integration test issuing simultaneous reservation requests.
+- Static build and cloud staging completed.
+- Local HTTP test proved one competing reservation succeeds and one receives conflict, role enforcement, check-in, completion and request intake.
+- The illustrative fixture: first/nearest 3/5, scarcity/optimized 5/5.
+- 20 groups seed 42: 31/51 for first, scarcity and optimized, 30/51 nearest; optimized served 14 groups compared with 12, 11 and 13 respectively in this observed run.
+- 60 groups seed 42: all methods served 100/158 with different group counts. Search bounded; no universal improvement claim.
+- Timing varies by machine and search budget.
+- Browser E2E harness supplied but browser launch failed in this environment because Chromium executable is missing beneath the wrapper. Browser layout and cloud integration remain unverified.
+- AWS resources not provisioned; SAM template staged but SAM CLI unavailable locally. No cost incurred by this build.
