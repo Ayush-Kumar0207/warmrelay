@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.aws-sam/
+*.zip
+*.log
+.env*
+local-data/
+__pycache__/
+cloud-package/
+cloud-template.yaml
