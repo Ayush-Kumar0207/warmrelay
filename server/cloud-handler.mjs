@@ -4,8 +4,9 @@ function identity(event){
  const c=event.requestContext?.authorizer?.jwt?.claims;
  if(!c?.sub||c.token_use!=='access')throw new DomainError(401,'Access token required');
  const groups=String(c['cognito:groups']||'').replace(/[\[\]"']/g,'').split(/[, ]+/);
- const role=['coordinator','operator','volunteer','viewer'].find(r=>groups.includes(r));
- if(!role)throw new DomainError(403,'No authorized role');
+ const roles=['coordinator','operator','volunteer','viewer'].filter(r=>groups.includes(r));
+ if(roles.length!==1)throw new DomainError(403,'Exactly one authorized role required');
+ const [role]=roles;
  return {actor:c.sub,role};
 }
 export function makeHandler({load,commit}){return async function handler(event){

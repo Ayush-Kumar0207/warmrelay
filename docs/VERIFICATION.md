@@ -14,3 +14,10 @@
 
 ### Broader benchmark (40 fixed seeds, 12 groups each)
 Observed 1 priority/coverage win, 39 ties, 0 losses against the strongest of three baselines for each workload. The optimizer placed 758 synthetic people in total versus 757 for the per-workload strongest baseline, and completed search in 38/40 cases on this run. This is a modest improvement over strong baselines, not a general superiority claim. Re-run with `node tests/benchmark-suite.mjs`; time-bound results can vary.
+
+## No-AWS-spend preflight (17 December 2026)
+- AWS Billing showed USD 100.00 credit available, USD 0.00 used. Free/Paid plan status could not yet be established.
+- CloudShell explicitly reported new-account verification in progress, potentially up to two days. No deployment was attempted.
+- Preflight now fails closed for a paid or inactive plan, insufficient/unconfirmed credits, inadequate Lambda concurrency, and SAM validation failure.
+- Cognito Lite tier explicitly selected, ambiguous multi-role claims rejected, volunteer intake prevented from assigning urgent classification.
+- 38/38 local automated tests pass, including 5 mocked preflight cases. Final-cloud smoke script is prepared, not executed. Node unit/integration and mocked preflight tests do not prove live cloud behavior.

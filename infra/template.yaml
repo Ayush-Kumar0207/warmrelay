@@ -23,6 +23,7 @@ Resources:
     Type: AWS::Cognito::UserPool
     Properties:
       UserPoolName: !Sub '${AWS::StackName}-demo'
+      UserPoolTier: LITE
       AdminCreateUserConfig:
         AllowAdminCreateUserOnly: true
       Policies:

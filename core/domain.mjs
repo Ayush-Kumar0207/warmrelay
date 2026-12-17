@@ -66,6 +66,7 @@ export function mutate(original,action,p,ctx){
  switch(action){
  case 'addRequest':
   permit(role,'coordinator','volunteer');validateRequest(p);
+  if(role==='volunteer'&&p.priority==='urgent')fail(403,'Only a coordinator may classify a group as urgent');
   if(s.requests.length>=120)fail(409,'Demo request limit reached');
   result={id:id()};s.requests.push({id:result.id,label:p.label.trim(),size:p.size,accessible:p.accessible,x:p.x,y:p.y,eligible:p.eligible,priority:p.priority,createdAt:now,status:'waiting'});break;
  case 'addShelter':
