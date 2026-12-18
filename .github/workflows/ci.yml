@@ -26,7 +26,7 @@ jobs:
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-          npm start > /tmp/warmrelay-browser-server.log 2>&1 &
+          node server/local.mjs > /tmp/warmrelay-browser-server.log 2>&1 &
           SERVER=$!
           trap 'kill "$SERVER" 2>/dev/null || true' EXIT
           for i in {1..20}; do
@@ -57,15 +57,17 @@ jobs:
           node ops/verify-sam-local.mjs evidence/sam-response.json | tee evidence/sam-database-proof.json
       - name: Browser workflow using actual local AWS database
         run: |
-          npm run start:aws-local > /tmp/warmrelay-aws-local.log 2>&1 &
+          PORT=4174 node server/local.mjs --aws-local > /tmp/warmrelay-aws-local.log 2>&1 &
           SERVER=$!
           trap 'kill "$SERVER" 2>/dev/null || true' EXIT
           for i in {1..40}; do
-            if curl --silent --fail http://127.0.0.1:4173/health > evidence/health.json; then break; fi
+            if curl --silent --fail http://127.0.0.1:4174/health > evidence/health.json; then break; fi
             sleep 1
           done
-          node ops/reset-local-only.mjs
-          WARMRELAY_EXPECT_AWS_LOCAL=1 WARMRELAY_SCREENSHOT_PREFIX=evidence/aws-local python tests/browser.py
+          WARMRELAY_LOCAL_PORT=4174 node ops/reset-local-only.mjs
+          WARMRELAY_TEST_URL=http://127.0.0.1:4174 WARMRELAY_EXPECT_AWS_LOCAL=1 WARMRELAY_SCREENSHOT_PREFIX=evidence/aws-local python tests/browser.py
+          WARMRELAY_LOCAL_PORT=4174 node ops/reset-local-only.mjs
+          WARMRELAY_TEST_URL=http://127.0.0.1:4174 python tests/record_local_demo.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

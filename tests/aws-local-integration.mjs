@@ -3,7 +3,7 @@ import {spawn} from 'node:child_process';
 import {makeLocalClient,TABLE} from '../server/local-aws.mjs';
 import {makeDynamoStore} from '../server/dynamo-store.mjs';
 import {assertState} from '../core/domain.mjs';
-const store=makeDynamoStore(makeLocalClient(),TABLE),port=4173,url='http://127.0.0.1:'+port;
+const store=makeDynamoStore(makeLocalClient(),TABLE),port=42893,url='http://127.0.0.1:'+port;
 let child;
 async function start(){
  child=spawn(process.execPath,['server/local.mjs','--aws-local'],{env:{...process.env,PORT:String(port)},stdio:['ignore','inherit','inherit']});
@@ -13,7 +13,7 @@ async function start(){
   await new Promise(r=>setTimeout(r,500));
  }throw new Error('DynamoDB Local server startup timed out')
 }
-async function stop(){if(child&&child.exitCode===null){child.kill();await new Promise(r=>child.once('exit',r))}}
+async function stop(){if(child&&child.exitCode===null){const ended=new Promise(r=>child.once('exit',r));child.kill();await ended}}
 async function api(action,payload={},role='coordinator',write=false,operationId=crypto.randomUUID()){
  const r=await fetch(url+'/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,payload,role,write,operationId})});
  return {status:r.status,body:await r.json()};

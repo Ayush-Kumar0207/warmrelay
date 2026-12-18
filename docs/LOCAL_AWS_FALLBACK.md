@@ -16,7 +16,7 @@ From the extracted project root or cloned repository:
 The app never reads your AWS credential profile in local mode. The local AWS client is hardcoded to 127.0.0.1:8000, dummy credentials and a synthetic table name. The local SAM runtime is hardcoded to the isolated Docker service warmrelay-ddb:8000. Neither local mode is a live Cognito sign-in: the demo role selector is a simulated authentication boundary and the Lambda authorization logic is exercised with synthetic claims.
 
 ## Prove the fallback
-With the container running, stop other WarmRelay servers on port 4173 and run:
+With the container running, ensure local test port 42893 is available and run:
 `node tests/aws-local-integration.mjs`
 
 This checks actual SDK reads/writes, competing conditional revision writes, simultaneous reservations, idempotency, role denial, check-in/completion, and persistence across server restart. It resets the synthetic workspace before/after. Only use the designated synthetic local database.
@@ -31,7 +31,7 @@ node ops/verify-sam-local.mjs sam-response.json
 
 Set `AWS_ACCESS_KEY_ID=DUMMYLOCALKEY`, `AWS_SECRET_ACCESS_KEY=DUMMYLOCALSECRET`, `AWS_DEFAULT_REGION=us-east-1`, `AWS_EC2_METADATA_DISABLED=true`, and `SAM_CLI_TELEMETRY=0` for the SAM command so it cannot load a real AWS profile. The handler itself fixes its local endpoint/credentials independently. The synthetic event adds a request and the verification script reads that exact request back from DynamoDB Local.
 
-Then start the local AWS mode, reset the synthetic workspace using `node ops/reset-local-only.mjs` in another terminal, and run browser smoke testing. The CI job performs these steps against real AWS-created software and uploads evidence on success. Never claim these tests passed until the CI logs and artifacts are inspected.
+Then start the local AWS mode, reset the synthetic workspace using `node ops/reset-local-only.mjs` in another terminal, and run browser smoke testing. The CI job performs these steps against real AWS-created software and uploads actual browser evidence and a captioned demonstration recording on success. Never claim these tests passed until the CI logs and artifacts are inspected.
 
 ## Judging
 Official criteria accept AWS open-source projects and cloud services; local and deployed entries receive equal consideration (https://www.wemakedevs.org/aws/winter). Rulebook requires the AWS functionality to be demonstrated in the video (https://www.wemakedevs.org/aws/winter/rules). Show actual local AWS mode, operations and verified SAM/DynamoDB evidence. Do not claim cloud deployment, live Cognito authentication, or real beneficiary outcomes.
