@@ -68,7 +68,7 @@ srt=out/"walkthrough.srt"
 with srt.open("w") as f:
     for i,(a,b,t) in enumerate(captions,1):f.write(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n\n")
 dest=out/"WarmRelay_Local_AWS_Demo.mp4"
-subprocess.run(["ffmpeg","-y","-i",str(raw),"-vf",f"pad=1440:1000:0:0:black,subtitles={srt}:force_style='Alignment=2,MarginV=15,FontSize=17,Outline=0,Shadow=0,PrimaryColour=&H00FFFFFF'","-c:v","libx264","-preset","fast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(dest)],check=True)
+subprocess.run(["ffmpeg","-y","-i",str(raw),"-vf",f"pad=1440:1140:0:0:black,subtitles={srt}:force_style='Alignment=2,MarginV=10,FontSize=9,Outline=0,Shadow=0,PrimaryColour=&H00FFFFFF'","-c:v","libx264","-preset","fast","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",str(dest)],check=True)
 duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(dest)],text=True).strip())
 assert 15<duration<180,duration
 print(f"Verified captioned demo recording: {duration:.1f} seconds; {dest}")

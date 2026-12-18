@@ -24,3 +24,9 @@ Observed 1 priority/coverage win, 39 ties, 0 losses against the strongest of thr
 
 - GitHub Actions run #4 (final authorization hardening checkpoint: 0832d87) passed 38 automated tests and the actual Chromium browser smoke test, including mobile overflow assertion. [Verified run](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50026770640).
 - Narrowed Lambda data access to GetItem and PutItem on its own state table. Added static CloudFormation/SAM lint and browser screenshot evidence artifact to subsequent CI; evaluate the latest run before treating lint as complete.
+
+## Actual local AWS validation — 18 December 2026
+
+[GitHub Actions run #7](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50224379551) successfully completed all functional checks (38 automated tests, static build/lint, both browser smoke modes, AWS SDK and DynamoDB Local integration, and actual SAM CLI Lambda invocation). It ultimately reported failure only because the recording's FFmpeg conversion executable was missing on the CI runner. The raw walkthrough, captures, integration log, SAM response and independent database verification were preserved in [the evidence artifact](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50224379551/artifacts/17193983895). The raw capture was converted separately to a captioned MP4. Recording is now an optional manual CI step with FFmpeg installation, separate from functional validation.
+
+Actual AWS SDK operations against DynamoDB Local proved conditional revision conflict handling, concurrent reservation safety, idempotency, role denial, check-in/completion, and persistence across HTTP server restart. SAM CLI executed the packaged Lambda in a local runtime container, and an independent SDK read verified the exact new synthetic request. These are local integration results, not evidence of live AWS cloud or Cognito access. No AWS credits were spent.

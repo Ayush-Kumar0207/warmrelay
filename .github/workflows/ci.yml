@@ -3,6 +3,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      record_demo:
+        description: Record captioned local AWS demonstration
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -66,6 +71,17 @@ jobs:
           done
           WARMRELAY_LOCAL_PORT=4174 node ops/reset-local-only.mjs
           WARMRELAY_TEST_URL=http://127.0.0.1:4174 WARMRELAY_EXPECT_AWS_LOCAL=1 WARMRELAY_SCREENSHOT_PREFIX=evidence/aws-local python tests/browser.py
+      - name: Record optional local AWS demo (manual workflow only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.record_demo }}
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+          PORT=4174 node server/local.mjs --aws-local > /tmp/warmrelay-record.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in {1..40}; do
+            if curl --silent --fail http://127.0.0.1:4174/health >/dev/null; then break; fi
+            sleep 1
+          done
           WARMRELAY_LOCAL_PORT=4174 node ops/reset-local-only.mjs
           WARMRELAY_TEST_URL=http://127.0.0.1:4174 python tests/record_local_demo.py
       - uses: actions/upload-artifact@v4
