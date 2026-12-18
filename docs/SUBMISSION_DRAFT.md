@@ -1,7 +1,7 @@
 # WarmRelay — judge-facing submission draft
 Team First_Build | Winter Hacks 2026
 
-**Status:** verified local AWS prototype using actual AWS SDK, DynamoDB Local and SAM CLI; live AWS deployment is not claimed. Source and video publication and organizer submission remain pending.
+**Status:** verified local AWS prototype using actual AWS SDK, DynamoDB Local and SAM CLI; live AWS deployment is not claimed. Source repository is public. Video publication and organizer submission remain pending.
 
 ## Problem
 Winter shelter coordination near hospital clusters is not just a count of spare beds. Groups have different sizes, eligibility conditions, and accessible-bed needs; capacity reports can become stale; two operators can try to reserve the same accommodation. A nearest-first allocation can use a scarce accessible bed for a group that does not need it, leaving another group without a feasible placement.
@@ -22,15 +22,15 @@ WarmRelay is a coordination workspace that accepts anonymous group requests, tra
 - In the deliberately constructed 5-person fixture, nearest-first and first-come-first-served allocate 3/5, while scarcity-aware greedy and WarmRelay allocate 5/5.
 - Across 40 seeded 12-group scenarios, WarmRelay improved the best included baseline on one instance, tied on 39, and lost on zero; 758 vs 757 synthetic people placed in aggregate. This is modest benchmark evidence, not a real-world impact measurement.
 
-[Source repository](https://github.com/Ayush-Kumar0207/warmrelay) (private pending owner approval for public submission)
-[Verified functional CI and recording evidence](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50224379551) (all functional steps passed; missing FFmpeg affected optional recording conversion only, subsequently completed offline).
+[Public source repository](https://github.com/Ayush-Kumar0207/warmrelay)
+[Final successful CI](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50225270216) · [Actual recording evidence](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50224379551/artifacts/17193983895) (raw recording converted separately into a captioned MP4).
 
 ## AWS architecture (verified local; cloud prepared)
 Verified path: browser → local HTTP server → AWS SDK → DynamoDB Local. AWS SAM CLI independently runs the packaged Lambda in a runtime container against that same database.
 
 Planned cloud path: AWS Amplify Hosting (intended HTTPS frontend) → API Gateway HTTP API (Cognito JWT) → Lambda (Node.js) → DynamoDB (strongly consistent read, conditional revision write). EventBridge periodically reconciles expiration; CloudWatch stores short-lived logs. Cognito defines coordinator, operator, volunteer and viewer roles.
 
-Fallback submission needs owner-approved public repository, public/unlisted authentic local demo video link and completion of the organizer-required form. Cloud upgrade is optional and contingent on verified active free account access; do not claim live services before deployment and smoke-test evidence.
+The public repository is verified; fallback submission still needs the unlisted/public YouTube demo link and completion of the organizer-required form. Cloud upgrade is optional and contingent on verified active free account access; do not claim live services before deployment and smoke-test evidence.
 
 ## Responsible use
 All data are fictional. No real shelters, hospital partnerships or human outcomes are implied. Operator confirmation is required; the tool is not an emergency service or automated medical decision maker. The single bounded state item is a deliberate prototype compromise. Real implementation would need verified partners, multi-tenant controls, consent and privacy review, operational support, and more representative validation.

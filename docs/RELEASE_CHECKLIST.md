@@ -32,6 +32,6 @@ Avoid AWS trial deployments. All non-cloud checks are completed off-cloud first.
 ## Gate D — submission
 - [ ] Replace every pending claim in submission draft with verified evidence.
 - [x] Record an authentic local AWS walkthrough (no cloud claims, synthetic records only).
-- [ ] Review owner approval for public repository / judge access and publish only when authorized.
+- [x] Owner authorized public repository; visibility verified public.
 - [ ] Follow organizer submission fields and deadline; retain a final receipt.
 - [ ] After judging, remove only project-owned resources with owner approval and verify cleanup, including temporary artifact bucket and hosted site.

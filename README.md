@@ -1,6 +1,8 @@
 # WarmRelay
 **Team First_Build — Winter Hacks 2026**
 
+[![Verification](https://github.com/Ayush-Kumar0207/warmrelay/actions/workflows/ci.yml/badge.svg)](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50225270216) · [Verified local AWS run](https://github.com/Ayush-Kumar0207/warmrelay/actions/runs/50225270216) · [Judge-facing writeup](docs/SUBMISSION_DRAFT.md)
+
 WarmRelay is a synthetic hospital-cluster winter shelter coordination prototype. It helps a helpdesk and shelter operators allocate whole groups to available accommodation, preserve scarce accessible beds, and manage reservations without double-booking.
 
 **Not a real shelter directory, emergency service or hospital partnership.** All data, facilities, people and coordinates in the demo are fictional. No live access is claimed until AWS resources are actually deployed and tested.
@@ -31,7 +33,7 @@ In the constructed fixture the nearest-first baseline places 3/5 people, while s
 
 ## AWS local fallback
 
-See [Local AWS fallback](docs/LOCAL_AWS_FALLBACK.md). AWS SDK for JavaScript v3, DynamoDB Local and SAM CLI local invocation can exercise the shared serverless handler and compare-and-swap database without using an AWS cloud account. Local roles are simulated; no cloud deployment or real Cognito login is claimed.
+**Verified submission mode:** actual AWS SDK + DynamoDB Local + SAM CLI local Lambda runtime, without a personal AWS account. See [Local AWS fallback](docs/LOCAL_AWS_FALLBACK.md). AWS SDK for JavaScript v3, DynamoDB Local and SAM CLI local invocation can exercise the shared serverless handler and compare-and-swap database without using an AWS cloud account. Local roles are simulated; no cloud deployment or real Cognito login is claimed.
 
 ## AWS
 See [AWS deployment runbook](docs/AWS_DEPLOYMENT.md). The prepared SAM template deploys a Node.js 24 Lambda, API Gateway JWT authorizer, Cognito pool/groups, DynamoDB and scheduled EventBridge expiration reconciliation. Amplify manual hosting is the proposed frontend route. Cloud configuration is injected during the static build.
