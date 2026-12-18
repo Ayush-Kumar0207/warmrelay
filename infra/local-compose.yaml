@@ -1,0 +1,12 @@
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    container_name: warmrelay-ddb
+    command: "-jar DynamoDBLocal.jar -inMemory -sharedDb"
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - warmrelay-local
+networks:
+  warmrelay-local:
+    name: warmrelay-local

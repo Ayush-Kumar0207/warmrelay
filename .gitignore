@@ -9,3 +9,6 @@ __pycache__/
 
 cloud-package/
 cloud-template.yaml
+
+local-sam-package/
+local-sam-template.yaml

@@ -1,0 +1,4 @@
+{
+  "requestContext": {"authorizer": {"jwt": {"claims": {"sub": "synthetic-sam-invocation", "token_use": "access", "cognito:groups": "volunteer"}}}},
+  "body": "{\"action\":\"addRequest\",\"payload\":{\"label\":\"SAM invocation proof\",\"size\":1,\"accessible\":0,\"x\":0,\"y\":0,\"priority\":\"standard\",\"eligible\":true},\"write\":true,\"operationId\":\"local-sam-evidence-1\"}"
+}

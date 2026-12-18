@@ -1,0 +1,12 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WarmRelay LOCAL SAM invocation only - do not deploy
+Resources:
+  LocalSimulation:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs24.x
+      CodeUri: ../
+      Handler: server/sam-local.handler
+      MemorySize: 256
+      Timeout: 10

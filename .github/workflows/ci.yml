@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,6 +34,46 @@ jobs:
             sleep 1
           done
           python tests/browser.py
+      - name: AWS SDK and DynamoDB Local integration (no AWS account)
+        run: |
+          npm install --no-save --ignore-scripts --package-lock=false @aws-sdk/client-dynamodb@3.1192.0
+          mkdir -p evidence
+          docker compose -f infra/local-compose.yaml up -d
+          docker image inspect amazon/dynamodb-local:latest --format '{{json .RepoDigests}}' > evidence/dynamodb-image.json
+          set -o pipefail
+          node tests/aws-local-integration.mjs | tee evidence/local-integration.txt
+      - name: Actual AWS SAM CLI local Lambda invocation
+        env:
+          AWS_ACCESS_KEY_ID: DUMMYLOCALKEY
+          AWS_SECRET_ACCESS_KEY: DUMMYLOCALSECRET
+          AWS_REGION: us-east-1
+          AWS_DEFAULT_REGION: us-east-1
+          AWS_EC2_METADATA_DISABLED: 'true'
+          SAM_CLI_TELEMETRY: '0'
+        run: |
+          command -v sam || python -m pip install aws-sam-cli
+          sam --version | tee evidence/sam-version.txt
+          sam local invoke LocalSimulation --template local-sam-template.yaml --docker-network warmrelay-local --event ops/sam-local-event.json > evidence/sam-response.json
+          node ops/verify-sam-local.mjs evidence/sam-response.json | tee evidence/sam-database-proof.json
+      - name: Browser workflow using actual local AWS database
+        run: |
+          npm run start:aws-local > /tmp/warmrelay-aws-local.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in {1..40}; do
+            if curl --silent --fail http://127.0.0.1:4173/health > evidence/health.json; then break; fi
+            sleep 1
+          done
+          node ops/reset-local-only.mjs
+          WARMRELAY_EXPECT_AWS_LOCAL=1 WARMRELAY_SCREENSHOT_PREFIX=evidence/aws-local python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warmrelay-local-aws-evidence
+          path: evidence/
+      - name: Stop temporary local database
+        if: always()
+        run: docker compose -f infra/local-compose.yaml down
       - uses: actions/upload-artifact@v4
         with:
           name: warmrelay-browser-evidence

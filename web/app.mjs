@@ -9,7 +9,8 @@ const status=s=>pill(s.replaceAll('_',' '),['reserved','checked_in','completed']
 let cfg={},token='',role='coordinator',mode='browser',state,browserState,plan=null,bench=null,busy=false;
 try{const r=await fetch('/config.json');if(r.ok)cfg=await r.json()}catch{}
 try{browserState=JSON.parse(localStorage.getItem('warmrelay-demo')||'null')||seed()}catch{browserState=seed()}state=browserState;
-if(!cfg.apiUrl&&['localhost','127.0.0.1'].includes(location.hostname)){try{const probe=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'state',role})});if(probe.ok){state=await probe.json();mode='local'}}catch{}}
+if(cfg.awsLocal===true&&['localhost','127.0.0.1'].includes(location.hostname)){mode='aws-local'}
+else if(!cfg.apiUrl&&['localhost','127.0.0.1'].includes(location.hostname)){try{const probe=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'state',role})});if(probe.ok){state=await probe.json();mode='local'}}catch{}}
 $('cloud').hidden=!cfg.apiUrl;
 const notice=(message,error=false)=>{$('toast').className='toast'+(error?' error':'');$('toast').textContent=message;window.scrollTo({top:0,behavior:'smooth'})};
 async function api(action,payload={},write=false,operationId=crypto.randomUUID()){
@@ -23,7 +24,7 @@ async function api(action,payload={},write=false,operationId=crypto.randomUUID()
  if(!resp.ok)throw Error(data.error||'Request failed ('+resp.status+')');
  return data;
 }
-async function refresh(){state=await api('state');$('mode').textContent=mode==='cloud'?'AWS connected':mode==='local'?'Local server':'Browser simulation';$('role-label').textContent=mode==='cloud'?'Your role':'Demo role';$('role').disabled=mode==='cloud';$('logout').hidden=mode!=='cloud';$('cloud').hidden=!cfg.apiUrl||mode==='cloud';render()}
+async function refresh(){state=await api('state');if(mode==='aws-local')$('workspace-notice').innerHTML='<strong>Local AWS tooling.</strong> AWS SDK + DynamoDB Local; roles are simulated. No live cloud services or real shelter data.';$('mode').textContent=mode==='cloud'?'AWS connected':mode==='aws-local'?'AWS local · DynamoDB':mode==='local'?'Local server':'Browser simulation';$('role-label').textContent=mode==='cloud'?'Your role':'Demo role';$('role').disabled=mode==='cloud';$('logout').hidden=mode!=='cloud';$('cloud').hidden=!cfg.apiUrl||mode==='cloud';render()}
 async function perform(action,payload,msg){if(busy)return;busy=true;try{await api(action,payload,true);plan=null;bench=null;await refresh();notice(msg)}catch(e){notice(e.message,true);try{await refresh()}catch{}}finally{busy=false}}
 const page=()=>['overview','requests','shelters','allocate','referrals','lab'].includes(location.hash.slice(1))?location.hash.slice(1):'overview';
 const name=id=>state.shelters.find(x=>x.id===id)?.name||id;

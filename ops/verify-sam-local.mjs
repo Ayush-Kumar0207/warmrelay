@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {makeLocalClient,TABLE} from '../server/local-aws.mjs';
+import {makeDynamoStore} from '../server/dynamo-store.mjs';
+const content=await readFile(process.argv[2]||'evidence/sam-response.json','utf8');
+const response=JSON.parse(content.trim());
+assert.equal(response.statusCode,200);const payload=JSON.parse(response.body);assert(payload.id);
+const store=makeDynamoStore(makeLocalClient(),TABLE);
+const {state}=await store.load();
+const request=state.requests.find(r=>r.id===payload.id&&r.label==='SAM invocation proof');
+assert(request,'SAM-created request not persisted to DynamoDB Local');
+console.log(JSON.stringify({passed:true,execution:'AWS SAM CLI local Lambda container',database:'DynamoDB Local',requestId:request.id,requestLabel:request.label,revision:state.revision,cloudDeployment:false},null,2));

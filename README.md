@@ -29,6 +29,10 @@ A deterministic scarcity-aware greedy incumbent is compared with first-come-firs
 
 In the constructed fixture the nearest-first baseline places 3/5 people, while scarcity-aware greedy and WarmRelay both place 5/5. The baseline tie is reported, not hidden. Additional seeded benchmarks are computed on demand. Test outputs are engineering evidence, not humanitarian impact data.
 
+## AWS local fallback
+
+See [Local AWS fallback](docs/LOCAL_AWS_FALLBACK.md). AWS SDK for JavaScript v3, DynamoDB Local and SAM CLI local invocation can exercise the shared serverless handler and compare-and-swap database without using an AWS cloud account. Local roles are simulated; no cloud deployment or real Cognito login is claimed.
+
 ## AWS
 See [AWS deployment runbook](docs/AWS_DEPLOYMENT.md). The prepared SAM template deploys a Node.js 24 Lambda, API Gateway JWT authorizer, Cognito pool/groups, DynamoDB and scheduled EventBridge expiration reconciliation. Amplify manual hosting is the proposed frontend route. Cloud configuration is injected during the static build.
 The cloud ledger uses a **single bounded state item** for one synthetic workspace, with strongly consistent reads and conditional revision writes. A successful mutation atomically updates all related request, referral, capacity and idempotency state. Concurrent writers retry and re-evaluate business constraints. This is a deliberate prototype trade-off, not a high-scale multi-tenant design. Real-world rollout requires multi-tenant authorization, partitioned storage, verified operator participation, data retention, monitoring and privacy review.

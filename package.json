@@ -1,1 +1,17 @@
-{"name":"warmrelay","version":"0.1.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node server/local.mjs","test":"node --test tests/*.test.mjs","build":"node server/build.mjs","benchmark":"node tests/benchmark.mjs"}}
+{
+  "name": "warmrelay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/local.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node server/build.mjs",
+    "benchmark": "node tests/benchmark.mjs",
+    "start:aws-local": "node server/local.mjs --aws-local",
+    "prepare:aws-local": "node server/stage-cloud.mjs"
+  }
+}
